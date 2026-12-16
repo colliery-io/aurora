@@ -60,7 +60,7 @@
   --gold: #ffc400;
   --ok: #3dff7a;
   --bad: #ff3d6e;
-  --skip: #ff52d9;
+  --skip: #ff8a1f;
 
   /* ----- Status text (on the -bg fill) ----- */
   --ice-fg: #00e5ff;
@@ -69,7 +69,7 @@
   --gold-fg: #ffc400;
   --ok-fg: #3dff7a;
   --bad-fg: #ff3d6e;
-  --skip-fg: #ff52d9;
+  --skip-fg: #ff8a1f;
   --muted-fg: #9d9acb;
 
   /* Text on a solid neon fill. */
