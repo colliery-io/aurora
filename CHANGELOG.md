@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1
+
+AURORA-T-0017. Nothing is removed or renamed.
+
+- The skipped status hue (`--skip`, `--skip-fg`) is orange, not pink: the
+  pink read as failed. Light `#b84a00` / `#a04000`, dark `#ff8f4a`, hyper
+  `#ff8a1f`. It sits between cancelled (gold) and failed (red); the contrast
+  checks pass in each theme.
+
 ## 0.7.0
 
 AURORA-T-0016. Nothing is removed or renamed. `LayoutOptions` has a new
