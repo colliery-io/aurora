@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.2
+
+AURORA-T-0018. Nothing is removed or renamed.
+
+- `provide_theme` reads a stored "hyper" again after mount. Called before
+  `<AuroraStyles hyper=true/>` mounted the hyper stylesheet, it read the
+  choice as System: `ThemeToggle` marked System while the page showed
+  hyper. Only a System choice changes, so a choice made since stays.
+
 ## 0.7.1
 
 AURORA-T-0017. Nothing is removed or renamed.
