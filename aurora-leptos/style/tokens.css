@@ -75,7 +75,7 @@
   --gold: light-dark(#8a5800, #d8a657);
   --ok: light-dark(#15793b, #4bd07f);
   --bad: light-dark(#c22a2a, #f06464);
-  --skip: light-dark(#a1386c, #cf83a4);
+  --skip: light-dark(#b84a00, #ff8f4a);
   /* --muted (above) is also the "idle / pending" status hue. */
 
   /* ----- Status text (on the -bg fill) ----- */
@@ -85,7 +85,7 @@
   --gold-fg: light-dark(#7a4d00, #d8a657);
   --ok-fg: light-dark(#126a33, #4bd07f);
   --bad-fg: light-dark(#a51f1f, #f06464);
-  --skip-fg: light-dark(#8f2f5f, #cf83a4);
+  --skip-fg: light-dark(#a04000, #ff8f4a);
   --muted-fg: light-dark(#4a5465, #8b95a3);
 
   /* ----- Status fill (behind the -fg text) ----- */
