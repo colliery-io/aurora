@@ -284,6 +284,19 @@ mod dom {
             // The listener lives as long as the page. provide_theme runs once.
             on_change.forget();
         }
+        // `AuroraStyles hyper=true` mounts the hyper stylesheet after this
+        // runs, so a stored "hyper" reads as System above. Read the page
+        // again once it is mounted (AURORA-T-0018). Only a System choice
+        // changes, so a choice the user made since stays.
+        let choice = ctx.choice;
+        Effect::new(move |_| {
+            if choice.get_untracked() == Theme::System {
+                let now = current_theme();
+                if now != Theme::System {
+                    choice.set(now);
+                }
+            }
+        });
         provide_context(ctx);
         ctx
     }
