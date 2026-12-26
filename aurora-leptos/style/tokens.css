@@ -158,6 +158,80 @@
   --h-sm: 36px;
   --h-md: 42px;
 
+  /* ----- Component sizes (AURORA-T-0019) -----
+     The font size, the padding and the gap of the components. Each default
+     is the value that the component had as a fixed size. A product
+     overrides a token to change its density; the components follow. */
+  --fs-2xs: 10.5px;
+  --fs-pill: var(--fs-2xs);
+  --fs-table-head: var(--fs-2xs);
+  --fs-panel-caption: var(--fs-2xs);
+  --fs-menu-label: var(--fs-2xs);
+  --fs-navlink-count: var(--fs-2xs);
+  --fs-tab-count: var(--fs-2xs);
+  --fs-chip-count: 11px;
+  --fs-page-sub: 11px;
+  --fs-page-back: 11.5px;
+  --fs-chip: 12.5px;
+  --fs-navlink: 13px;
+  --fs-tab: 13px;
+  --fs-panel-title: 13px;
+  --fs-card-title: 13.5px;
+  --fs-modal-close: 20px;
+  --fs-page-title: 22px;
+
+  --pad-btn-x: 18px;
+  --pad-btn-x-xs: 14px;
+  --pad-btn-x-md: 22px;
+  --pad-input-x: 12px;
+  --pad-input-y: 8px;
+  --pad-pill: 2px 8px;
+  --pad-chip: 5px 12px;
+  --pad-panel: 16px 18px;
+  --pad-panel-header: 11px;
+  --pad-card: 14px 16px;
+  --pad-navlink: 7px 10px;
+  --pad-navlink-count: 1px 6px;
+  --pad-table-x: 12px;
+  --pad-table-head-y: 8px;
+  --pad-table-cell-y: 9px;
+  --pad-table-empty-y: 22px;
+  --pad-tab: 8px 12px 9px;
+  --pad-tab-count: 0 6px;
+  --pad-menu: 4px;
+  --pad-menu-trigger: 5px 8px;
+  --pad-menu-item: 7px 10px;
+  --pad-menu-label: 6px 10px 4px;
+  --pad-modal-header: 14px 18px;
+  --pad-modal-body: 18px;
+  --pad-modal-footer: 12px 18px;
+  --pad-modal-close: 4px 6px;
+  --pad-shell-header: 8px 16px;
+  --pad-shell-brand: 6px 8px 12px;
+  --pad-shell-navbar: 12px 10px;
+  --pad-shell-main: 22px 28px;
+  --pad-shell-main-contained: 18px;
+  --pad-shell-main-narrow: 16px;
+
+  --gap-btn: 8px;
+  --gap-btn-label: 6px;
+  --gap-chip: 6px;
+  --gap-navlink: 10px;
+  --gap-table-sort: 4px;
+  --gap-tabs: 16px;
+  --gap-tabs-list: 4px;
+  --gap-tab: 7px;
+  --gap-menu-trigger: 8px;
+  --gap-menu-item: 8px;
+  --gap-page-header: 12px;
+  --gap-page-meta: 6px;
+  --gap-page-actions: 8px;
+  --gap-modal-header: 12px;
+  --gap-modal-footer: 8px;
+  --gap-shell-header: 10px;
+  --gap-shell-brand: 9px;
+  --gap-shell-content: 10px;
+
   /* ----- Type families ----- */
   --font-sans:
     "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
