@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.3
 
 AURORA-T-0019. Nothing is removed or renamed, and no size changes.
 
