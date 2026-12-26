@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+AURORA-T-0019. Nothing is removed or renamed, and no size changes.
+
+- The button, the input, the pill, the chip, the panel, the card, the nav
+  link, the table, the tabs, the menu, the page header, the modal and the
+  app shell take their padding, their gap and their font size from tokens:
+  `--pad-*`, `--gap-*` and new `--fs-*` names. Each default is the size of
+  before. A product sets a token in a `:root` rule after the Aurora
+  stylesheet to change its density. The token reference lists each name.
+
 ## 0.7.2
 
 AURORA-T-0018. Nothing is removed or renamed.

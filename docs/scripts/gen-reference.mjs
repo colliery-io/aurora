@@ -160,7 +160,7 @@ function tokensPage() {
 	});
 
 	const group = (prefix) => other.filter((d) => d.name.startsWith(prefix)).map((d) => `| ${code('--' + d.name)} | ${code(d.value)} |`);
-	const rest = other.filter((d) => !['radius-', 'space-', 'fs-', 'h-', 'font-'].some((p) => d.name.startsWith(p)));
+	const rest = other.filter((d) => !['radius-', 'space-', 'fs-', 'h-', 'font-', 'pad-', 'gap-'].some((p) => d.name.startsWith(p)));
 	if (rest.length) throw new Error(`tokens with no purpose: ${rest.map((d) => d.name).join(', ')}`);
 
 	return `---
@@ -219,6 +219,23 @@ ${group('fs-').join('\n')}
 | Token | Value |
 |---|---|
 ${group('h-').join('\n')}
+
+## Component padding
+
+A component takes its padding from one of these tokens. Each default is the
+size that the component had before the token. To change the density of a
+product, set the tokens in a \`:root\` rule after the Aurora stylesheet. The
+font sizes of the components are in "Font sizes": each name after \`--fs-xl\`.
+
+| Token | Value |
+|---|---|
+${group('pad-').join('\n')}
+
+## Component gaps
+
+| Token | Value |
+|---|---|
+${group('gap-').join('\n')}
 
 ## Font families
 

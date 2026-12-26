@@ -95,9 +95,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--gap-btn);
   height: var(--h-sm);
-  padding: 0 18px;
+  padding: 0 var(--pad-btn-x);
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   font-family: var(--font-sans);
@@ -116,8 +116,8 @@
   pointer-events: none;
 }
 /* sizes */
-.cl-btn--xs { height: var(--h-xs); padding: 0 14px; font-size: var(--fs-xs); }
-.cl-btn--md { height: var(--h-md); padding: 0 22px; font-size: var(--fs-md); }
+.cl-btn--xs { height: var(--h-xs); padding: 0 var(--pad-btn-x-xs); font-size: var(--fs-xs); }
+.cl-btn--md { height: var(--h-md); padding: 0 var(--pad-btn-x-md); font-size: var(--fs-md); }
 /* variant: filled (default, primaryColor = ice) */
 .cl-btn--filled {
   background: var(--ice);
@@ -195,7 +195,7 @@
   height: var(--h-sm);
   width: 100%;
   box-sizing: border-box;
-  padding: 0 12px;
+  padding: 0 var(--pad-input-x);
   background: var(--field);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-md);
@@ -216,7 +216,7 @@
 /* `mono` on a field: `.cl-mono` comes before `.cl-input` in this file, with
    the same weight, so the field needs its own rule (AURORA-T-0007 item 1). */
 .cl-input.cl-mono { font-family: var(--font-mono); font-feature-settings: "tnum"; }
-textarea.cl-input { height: auto; padding: 8px 12px; line-height: 1.5; resize: vertical; }
+textarea.cl-input { height: auto; padding: var(--pad-input-y) var(--pad-input-x); line-height: 1.5; resize: vertical; }
 /* Masked text uses the browser's bullet glyph; render it from a system font
    (IBM Plex's loaded subset omits it, which shows as empty boxes). */
 .cl-input[type="password"] {
@@ -412,9 +412,9 @@ textarea.cl-input { height: auto; padding: 8px 12px; line-height: 1.5; resize: v
 }
 .cl-table thead th {
   text-align: left;
-  padding: 8px 12px;
+  padding: var(--pad-table-head-y) var(--pad-table-x);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--fs-table-head);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -422,7 +422,7 @@ textarea.cl-input { height: auto; padding: 8px 12px; line-height: 1.5; resize: v
   border-bottom: 1px solid var(--border);
 }
 .cl-table tbody td {
-  padding: 9px 12px;
+  padding: var(--pad-table-cell-y) var(--pad-table-x);
   color: var(--fg-2);
   border-bottom: 1px solid var(--border-soft);
 }
@@ -461,9 +461,9 @@ textarea.cl-input { height: auto; padding: 8px 12px; line-height: 1.5; resize: v
 .cl-table__sort {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--gap-table-sort);
   width: 100%;
-  padding: 8px 12px;
+  padding: var(--pad-table-head-y) var(--pad-table-x);
   background: none;
   border: none;
   font: inherit;
@@ -480,7 +480,7 @@ textarea.cl-input { height: auto; padding: 8px 12px; line-height: 1.5; resize: v
 .cl-table__sort--active { color: var(--fg); }
 .cl-table__sort--active .cl-table__sort-icon { opacity: 1; color: var(--ice); }
 /* The "no rows" row (TableEmpty). */
-.cl-table tbody tr.cl-table__empty td { padding: 22px 12px; text-align: center; color: var(--muted); background: none; font-family: var(--font-sans); }
+.cl-table tbody tr.cl-table__empty td { padding: var(--pad-table-empty-y) var(--pad-table-x); text-align: center; color: var(--muted); background: none; font-family: var(--font-sans); }
 
 /* ----- Tooltip (pure CSS: hover and keyboard focus) -----
    Shows after a short delay on hover, at once on keyboard focus. Escape hides
@@ -581,25 +581,25 @@ textarea.cl-input { height: auto; padding: 8px 12px; line-height: 1.5; resize: v
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
+  gap: var(--gap-modal-header);
+  padding: var(--pad-modal-header);
   border-bottom: 1px solid var(--border-soft);
 }
 .cl-modal__title { font-size: var(--fs-md); font-weight: 600; color: var(--fg-bright); }
 .cl-modal__close {
   background: transparent; border: none; cursor: pointer; border-radius: var(--radius-sm);
-  color: var(--muted); font-size: 20px; line-height: 1; padding: 4px 6px;
+  color: var(--muted); font-size: var(--fs-modal-close); line-height: 1; padding: var(--pad-modal-close);
 }
 .cl-modal__close:hover { color: var(--fg); background: var(--control-hover); }
 .cl-modal__close:disabled { opacity: 0.4; cursor: not-allowed; }
-.cl-modal__body { padding: 18px; }
+.cl-modal__body { padding: var(--pad-modal-body); }
 .cl-modal__footer {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 18px;
+  gap: var(--gap-modal-footer);
+  padding: var(--pad-modal-footer);
   border-top: 1px solid var(--border-soft);
   background: var(--panel-2);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
@@ -671,7 +671,7 @@ textarea.cl-input { height: auto; padding: 8px 12px; line-height: 1.5; resize: v
 }
 
 /* The button label: icons and text in it keep the button gap. */
-.cl-btn__label { display: inline-flex; align-items: center; gap: 6px; }
+.cl-btn__label { display: inline-flex; align-items: center; gap: var(--gap-btn-label); }
 /* A button label hidden while loading_label shows. */
 .cl-btn__label[hidden] { display: none; }
 /* A link that looks like a button (Button href=...). */
@@ -727,9 +727,9 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
 .cl-pill {
   display: inline-block;
   border-radius: var(--radius-pill);
-  padding: 2px 8px;
+  padding: var(--pad-pill);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--fs-pill);
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -757,18 +757,18 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  padding: 16px 18px;
+  padding: var(--pad-panel);
 }
 .cl-panel__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--border-soft);
-  padding-bottom: 11px;
+  padding-bottom: var(--pad-panel-header);
   margin-bottom: 14px;
 }
-.cl-panel__title { font-size: 13px; font-weight: 600; color: var(--fg); }
-.cl-panel__caption { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); }
+.cl-panel__title { font-size: var(--fs-panel-title); font-weight: 600; color: var(--fg); }
+.cl-panel__caption { font-family: var(--font-mono); font-size: var(--fs-panel-caption); color: var(--faint); }
 
 /* ----- PageHeader ----- */
 .cl-page-header {
@@ -776,13 +776,13 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--gap-page-header);
   margin-bottom: 4px;
 }
 .cl-page-header__main { min-width: 0; }
 .cl-page-header__back {
   display: inline-block;
-  font-size: 11.5px;
+  font-size: var(--fs-page-back);
   color: var(--muted);
   text-decoration: none;
   margin-bottom: 2px;
@@ -790,10 +790,10 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
 }
 .cl-page-header__back:hover { color: var(--fg); text-decoration: underline; }
 .cl-page-header__back:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
-.cl-page-header__title { margin: 0; font-size: 22px; font-weight: 600; color: var(--fg-bright); overflow-wrap: anywhere; }
+.cl-page-header__title { margin: 0; font-size: var(--fs-page-title); font-weight: 600; color: var(--fg-bright); overflow-wrap: anywhere; }
 .cl-page-header__sub {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-page-sub);
   color: var(--faint);
   margin-top: 2px;
 }
@@ -801,14 +801,14 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--gap-page-meta);
   margin-top: 8px;
 }
 .cl-page-header__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-page-actions);
   flex: none;
 }
 
@@ -816,10 +816,10 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
 .cl-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
+  gap: var(--gap-chip);
+  padding: var(--pad-chip);
   border-radius: var(--radius-chip);
-  font-size: 12.5px;
+  font-size: var(--fs-chip);
   cursor: pointer;
   border: 1px solid var(--border);
   background: var(--panel);
@@ -832,7 +832,7 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
   color: var(--on-accent);
   font-weight: 600;
 }
-.cl-chip__count { font-family: var(--font-mono); font-size: 11px; opacity: 0.7; }
+.cl-chip__count { font-family: var(--font-mono); font-size: var(--fs-chip-count); opacity: 0.7; }
 .cl-chip--active .cl-chip__count { opacity: 0.85; }
 
 /* ----- Loading / Empty ----- */
@@ -991,7 +991,7 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 4px;
+  padding: var(--pad-menu);
   box-shadow: var(--shadow-md);
   z-index: 60;
 }
@@ -1002,10 +1002,10 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
 .cl-menu__trigger {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-menu-trigger);
   width: 100%;
   box-sizing: border-box;
-  padding: 5px 8px;
+  padding: var(--pad-menu-trigger);
   background: var(--control);
   border: 1px solid var(--border-control);
   border-radius: 7px;
@@ -1020,10 +1020,10 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
 .cl-menu__item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-menu-item);
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 10px;
+  padding: var(--pad-menu-item);
   background: transparent;
   border: none;
   border-radius: 6px;
@@ -1042,7 +1042,7 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
 .cl-menu__item--danger { color: var(--bad-fg); }
 .cl-menu__item--danger:hover,
 .cl-menu__item--danger:focus-visible { background: var(--bad-bg); color: var(--bad-fg); }
-.cl-menu__label { padding: 6px 10px 4px; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--faint); }
+.cl-menu__label { padding: var(--pad-menu-label); font-family: var(--font-mono); font-size: var(--fs-menu-label); text-transform: uppercase; letter-spacing: 0.04em; color: var(--faint); }
 .cl-menu__divider { height: 1px; background: var(--border-soft); margin: 4px 0; }
 
 /* ============================================================
@@ -1072,16 +1072,16 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--gap-shell-header);
   min-height: var(--cl-header-h);
   box-sizing: border-box;
-  padding: 8px 16px;
+  padding: var(--pad-shell-header);
   background: var(--sidebar);
   border-bottom: 1px solid var(--border);
 }
-.cl-appshell__brand { display: flex; align-items: center; gap: 9px; flex: none; }
-.cl-appshell__brand--side { padding: 6px 8px 12px; }
-.cl-appshell__header-content { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.cl-appshell__brand { display: flex; align-items: center; gap: var(--gap-shell-brand); flex: none; }
+.cl-appshell__brand--side { padding: var(--pad-shell-brand); }
+.cl-appshell__header-content { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--gap-shell-content); }
 .cl-appshell__header-content > :only-child { flex: 1; min-width: 0; }
 .cl-appshell__menu {
   display: none;
@@ -1108,7 +1108,7 @@ a.cl-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-even
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: 12px 10px;
+  padding: var(--pad-shell-navbar);
   background: var(--sidebar);
   border-right: 1px solid var(--border);
 }
@@ -1125,7 +1125,7 @@ html:has(.cl-appshell:not(.cl-appshell--contained):not(.cl-appshell--no-header))
     scroll-padding-top: calc(52px + var(--space-sm));
   }
 }
-.cl-appshell__main { grid-area: main; min-width: 0; padding: 22px 28px; }
+.cl-appshell__main { grid-area: main; min-width: 0; padding: var(--pad-shell-main); }
 /* `<main tabindex="-1">` takes focus from a skip link; it is not a control. */
 .cl-appshell__main:focus { outline: none; }
 
@@ -1156,7 +1156,7 @@ html:has(.cl-appshell:not(.cl-appshell--contained):not(.cl-appshell--no-header))
 }
 .cl-appshell--contained .cl-appshell__header { position: static; }
 .cl-appshell--contained .cl-appshell__navbar { position: static; height: auto; }
-.cl-appshell--contained .cl-appshell__main { overflow: auto; padding: 18px; }
+.cl-appshell--contained .cl-appshell__main { overflow: auto; padding: var(--pad-shell-main-contained); }
 
 @media (max-width: 768px) {
   .cl-appshell:not(.cl-appshell--bp),
@@ -1192,7 +1192,7 @@ html:has(.cl-appshell:not(.cl-appshell--contained):not(.cl-appshell--no-header))
     z-index: 90;
     background: var(--scrim);
   }
-  .cl-appshell:not(.cl-appshell--bp) .cl-appshell__main { padding: 16px; }
+  .cl-appshell:not(.cl-appshell--bp) .cl-appshell__main { padding: var(--pad-shell-main-narrow); }
   /* The page under an open drawer does not scroll (AURORA-T-0013 item 1). */
   html:has(.cl-appshell--nav-open:not(.cl-appshell--contained):not(.cl-appshell--bp)) { overflow: hidden; }
 }
@@ -1233,7 +1233,7 @@ html:has(.cl-appshell:not(.cl-appshell--contained):not(.cl-appshell--no-header))
   z-index: 90;
   background: var(--scrim);
 }
-.cl-appshell--bp.cl-appshell--narrow .cl-appshell__main { padding: 16px; }
+.cl-appshell--bp.cl-appshell--narrow .cl-appshell__main { padding: var(--pad-shell-main-narrow); }
 html:has(.cl-appshell--bp.cl-appshell--narrow.cl-appshell--nav-open:not(.cl-appshell--contained)) { overflow: hidden; }
 
 /* ----- SideNav ----- */
@@ -1256,10 +1256,10 @@ html:has(.cl-appshell--bp.cl-appshell--narrow.cl-appshell--nav-open:not(.cl-apps
 .cl-navlink {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 10px;
+  gap: var(--gap-navlink);
+  padding: var(--pad-navlink);
   border-radius: var(--radius-md);
-  font-size: 13px;
+  font-size: var(--fs-navlink);
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
@@ -1280,12 +1280,12 @@ html:has(.cl-appshell--bp.cl-appshell--narrow.cl-appshell--nav-open:not(.cl-apps
   flex: none;
   min-width: 18px;
   box-sizing: border-box;
-  padding: 1px 6px;
+  padding: var(--pad-navlink-count);
   border-radius: var(--radius-pill);
   background: var(--muted-bg);
   color: var(--muted-fg);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--fs-navlink-count);
   line-height: 1.5;
   text-align: center;
 }
@@ -1352,10 +1352,10 @@ html:has(.cl-appshell--bp.cl-appshell--narrow.cl-appshell--nav-open:not(.cl-apps
 /* ----- Tabs -----
    An underline tab list. It is a navigation between views, so it looks
    different from SegmentedControl (a boxed choice between values). */
-.cl-tabs { display: flex; flex-direction: column; gap: 16px; }
+.cl-tabs { display: flex; flex-direction: column; gap: var(--gap-tabs); }
 .cl-tabs__list {
   display: flex;
-  gap: 4px;
+  gap: var(--gap-tabs-list);
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
   scrollbar-width: none;
@@ -1363,15 +1363,15 @@ html:has(.cl-appshell--bp.cl-appshell--narrow.cl-appshell--nav-open:not(.cl-apps
 .cl-tabs__tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 12px 9px;
+  gap: var(--gap-tab);
+  padding: var(--pad-tab);
   margin-bottom: -1px;
   border: none;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: var(--fs-tab);
   font-weight: 500;
   white-space: nowrap;
   text-decoration: none;
@@ -1388,12 +1388,12 @@ html:has(.cl-appshell--bp.cl-appshell--narrow.cl-appshell--nav-open:not(.cl-apps
 .cl-tabs__tab:disabled,
 .cl-tabs__tab[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 .cl-tabs__count {
-  padding: 0 6px;
+  padding: var(--pad-tab-count);
   border-radius: var(--radius-pill);
   background: var(--muted-bg);
   color: var(--muted-fg);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--fs-tab-count);
   line-height: 1.6;
 }
 .cl-tabs__tab--active .cl-tabs__count { background: var(--ice-bg); color: var(--ice-fg); }
@@ -1406,11 +1406,11 @@ html:has(.cl-appshell--bp.cl-appshell--narrow.cl-appshell--nav-open:not(.cl-apps
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  padding: 14px 16px;
+  padding: var(--pad-card);
   color: var(--fg);
   text-decoration: none;
 }
-.cl-card__title { font-size: 13.5px; font-weight: 600; color: var(--fg-bright); margin-bottom: 6px; }
+.cl-card__title { font-size: var(--fs-card-title); font-weight: 600; color: var(--fg-bright); margin-bottom: 6px; }
 .cl-card--interactive {
   cursor: pointer;
   transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
